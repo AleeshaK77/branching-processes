@@ -27,7 +27,7 @@ which converges at least for $|s| \le 1$. The PGF determines the distribution un
 
 $$G^{(r)}(1) = E[X(X-1)\cdots(X-r+1)],$$
 
-so that $E[X] = G'(1)$ and $\operatorname{Var}(X) = G''(1) + G'(1) - G'(1)^2$. The implementation evaluates these quantities numerically for offspring distributions with finite support.
+so that $E[X] = G'(1)$ and $\mathrm{Var}(X) = G''(1) + G'(1) - G'(1)^2$. The implementation evaluates these quantities numerically for offspring distributions with finite support.
 
 The property that makes PGFs suited to branching processes concerns random sums. If $X_1, X_2, \ldots$ are independent with common PGF $G_X$, and $N$ is a non-negative integer-valued random variable independent of them with PGF $G_N$, then the sum $S = X_1 + \cdots + X_N$ has PGF
 
@@ -45,9 +45,9 @@ Two consequences follow directly. Differentiating the recursion at $s = 1$ gives
 
 $$P(Z_n = 0) = G_n(0).$$
 
-The variance satisfies a similar closed form. Writing $\sigma^2 = \operatorname{Var}(X)$, for $\mu \ne 1$,
+The variance satisfies a similar closed form. Writing $\sigma^2 = \mathrm{Var}(X)$, for $\mu \ne 1$,
 
-$$\operatorname{Var}(Z_n) = \sigma^2 \mu^{n-1} \frac{\mu^n - 1}{\mu - 1},$$
+$$\mathrm{Var}(Z_n) = \sigma^2 \mu^{n-1} \frac{\mu^n - 1}{\mu - 1},$$
 
 and for $\mu = 1$ the variance grows linearly as $n\sigma^2$. In the supercritical case the variance grows as $\mu^{2n}$, which is relevant to the precision of the simulated means reported below.
 
@@ -93,7 +93,7 @@ The first experiment uses the offspring distribution $P(X = 0) = 0.25$, $P(X = 2
 | 9 | 38.4434 | 38.9180 | 0.333077 | 0.326000 |
 | 10 | 57.6650 | 58.4046 | 0.333205 | 0.326200 |
 
-The simulated means track $1.5^n$ closely. At generation 10 the discrepancy is 0.74, against a standard error of approximately $\sqrt{\operatorname{Var}(Z_{10})/10^4} \approx 0.57$ computed from the variance formula above with $\sigma^2 = 0.75$, a deviation of about 1.3 standard errors. The finite-generation extinction probability converges rapidly toward $\eta = 1/3$, agreeing with $\eta$ to three decimal places by generation 6, consistent with the geometric rate $G'(1/3) = 0.5$.
+The simulated means track $1.5^n$ closely. At generation 10 the discrepancy is 0.74, against a standard error of approximately $\sqrt{\mathrm{Var}(Z_{10})/10^4} \approx 0.57$ computed from the variance formula above with $\sigma^2 = 0.75$, a deviation of about 1.3 standard errors. The finite-generation extinction probability converges rapidly toward $\eta = 1/3$, agreeing with $\eta$ to three decimal places by generation 6, consistent with the geometric rate $G'(1/3) = 0.5$.
 
 The simulated extinction frequencies lie slightly below theory at every generation, and the simulated means lie slightly above. These deviations are not independent across rows. Each generation is computed from the same 10,000 trajectories, and extinction is absorbing, so an early sampling fluctuation, such as the deficit of 0.005 at generation 1, persists through every subsequent row. The generation-10 extinction discrepancy of 0.007 is about 1.5 standard errors ($\approx 0.0047$), within ordinary Monte Carlo variation.
 
